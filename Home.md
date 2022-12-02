@@ -30,6 +30,9 @@ Por lo tanto el objetivo de este reto es diseñar un detector de ruido urbano em
 **Publicación en Thingspeak en el ESP32:**
 
 **Configuración y adquisición de audio en Simulink:**
+![imagen](https://user-images.githubusercontent.com/57539193/205351078-f62aeda9-80b2-4d9f-ae10-c9f035fc9939.png)
+![imagen](https://user-images.githubusercontent.com/57539193/205351277-8297917c-9f9b-4d14-a79d-80c32a191c1f.png)
+
 
 ![image](https://user-images.githubusercontent.com/93226207/205191354-83b87abf-393a-492e-8852-317dfe7bef4c.png)
 
