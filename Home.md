@@ -14,6 +14,9 @@ Antonio Silva Martínez
 ##  Introducción
 Exponerse mucho tiempo a niveles de ruido altísimos, perjudican la calidad de vida. Las consecuencias negativas de la contaminación auditiva afectan directamente la salud. Por lo tanto es importante detectar las fuentes que excedan el estándar internacional y eliminarlas. En el desarrollo de esta situación problema se plantea un escenario ideal para el diagnóstico de contaminación auditiva con la creación de una red de sensores que sea capaz de entregar datos en largos periodos a través de una plataforma virtual.
 
+## Objetivo 
+Por lo tanto el objetivo de este reto es diseñar un detector de ruido urbano empleando redes de sensores y técnicas multiagente y de esta manera darle seguimiento a la fuente de ruido, para esto se emplearan técnicas de cómputo en paralelo en la computadora que recibe la información de los sonidos, con el propósito de obtener predicciones de ruta en el menor tiempo posible.
+
 ## Desarrollo
 
 Adquisición de audio en el ESP32:
@@ -28,11 +31,46 @@ Publicación en Thingspeak en el ESP32:
 
 Configuración y adquisición de audio en Simulink:
 
+![image](https://user-images.githubusercontent.com/93226207/205168169-55580fb7-eaa5-4422-a0e9-af17ddf7bc00.png)
+Recopila del micrófono datos enteros de 16 bits y se convierten a "double" con el número más cercano.
+Se guarda en un canal de audio, con una frecuencia de muestra de 44100 y como se captura de medio segundo se usa 22050 por frame.
+
 Filtrado y preparación de las muestras de audio en Simulink:
+
+![image](https://user-images.githubusercontent.com/93226207/205169657-b2bfa6bd-1bd0-4c41-8aaa-340d4cae1e93.png)
+
+Para el filtrado se usa A-,un filtro pasa bandas diseñado para simular el volumen percibido de los tonos de bajo nivel con la frecuencia y de esta manera preparar la señal de audio en dBA.
+
+![image](https://user-images.githubusercontent.com/93226207/205172015-1213e79b-9048-4674-8bc1-2788237ce4ef.png)
+
+Para preparar las muestras de audios forma una señal discreta con la mitad de las muestras de la señal de audio previa y la mitad de las muestras de la señal de audio actual, para lograr esto se ocupa los operadores demux y mux para separar y unir las muestras respectivamente
 
 Cálculo de la FFT en Simulink:
 
-Cálculo de los decibeles A en la RPI:
+![image](https://user-images.githubusercontent.com/93226207/205172533-ff97295c-977c-4c27-88b2-d2930ec27372.png)
+
+Primero se debe incluir una ventana de Kaiser del mismo tamaño que el número de muestras de una señal de audio y se usa el valor de 𝛃 igual a 5.
+
+![image](https://user-images.githubusercontent.com/93226207/205173601-9101703a-e845-4491-9441-4dfe09381389.png)
+
+Posteriormente se aplica la FFT de 32768 puntos a la señal enventanada.
+
+Cálculo de los decibeles:
+
+Continuando, se usa la siguiente fórmula.
+
+![image](https://user-images.githubusercontent.com/93226207/205175279-0bdd1a98-c40b-4d0f-a0af-af89a0aa1fe6.png)
+
+Donde P(x) es
+
+![image](https://user-images.githubusercontent.com/93226207/205177118-93c5143a-9c34-46ca-892f-2e2ba4d85e7d.png)
+
+Esta fórmula se recrea en simulink, las N muestras son numeradas desde 1 
+hasta N. Se usan estas muestras para el cálculo de los dBA: la sumatoria de la división de 1 entre 32768 por el logaritmo base 10 multiplicado por 10 y sumando la constante K, la cual varía para calibrar el micrófono.
+
+![image](https://user-images.githubusercontent.com/93226207/205176779-c1c43ee7-7f1f-410f-8eea-7102ddb15b8d.png)
+ 
+Para finalmente mostrar los decibeles en un display.
 
 Lectura y publicación en Thingspeak:
 
