@@ -19,15 +19,15 @@ Por lo tanto el objetivo de este reto es diseñar un detector de ruido urbano em
 
 ## Desarrollo
 
-Adquisición de audio en el ESP32:
+**Adquisición de audio en el ESP32:**
 
-Filtrado y preparación de las muestras de audio en el ESP32:
+**Filtrado y preparación de las muestras de audio en el ESP32:**
 
-Cálculo de la FFT en el ESP32:
+**Cálculo de la FFT en el ESP32:**
 
-Cálculo de los decibeles A en el ESP32: 
+**Cálculo de los decibeles A en el ESP32:**
 
-Publicación en Thingspeak en el ESP32:
+**Publicación en Thingspeak en el ESP32:**
 
 **Configuración y adquisición de audio en Simulink:**
 
@@ -71,7 +71,8 @@ hasta N. Se usan estas muestras para el cálculo de los dBA: la sumatoria de la 
 
 ![image](https://user-images.githubusercontent.com/93226207/205176779-c1c43ee7-7f1f-410f-8eea-7102ddb15b8d.png)
  
-Para finalmente mostrar los decibeles en un display.
+Para finalmente mostrar los decibeles en un display y mandarlos a Thingspeak.
+
 
 **Lectura y publicación en Thingspeak:**
 
