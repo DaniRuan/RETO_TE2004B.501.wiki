@@ -29,13 +29,13 @@ Cálculo de los decibeles A en el ESP32:
 
 Publicación en Thingspeak en el ESP32:
 
-Configuración y adquisición de audio en Simulink:
+**Configuración y adquisición de audio en Simulink:**
 
 ![image](https://user-images.githubusercontent.com/93226207/205168169-55580fb7-eaa5-4422-a0e9-af17ddf7bc00.png)
 Recopila del micrófono datos enteros de 16 bits y se convierten a "double" con el número más cercano.
 Se guarda en un canal de audio, con una frecuencia de muestra de 44100 y como se captura de medio segundo se usa 22050 por frame.
 
-Filtrado y preparación de las muestras de audio en Simulink:
+**Filtrado y preparación de las muestras de audio en Simulink:**
 
 ![image](https://user-images.githubusercontent.com/93226207/205169657-b2bfa6bd-1bd0-4c41-8aaa-340d4cae1e93.png)
 
@@ -45,7 +45,7 @@ Para el filtrado se usa A-,un filtro pasa bandas diseñado para simular el volum
 
 Para preparar las muestras de audios forma una señal discreta con la mitad de las muestras de la señal de audio previa y la mitad de las muestras de la señal de audio actual, para lograr esto se ocupa los operadores demux y mux para separar y unir las muestras respectivamente
 
-Cálculo de la FFT en Simulink:
+**Cálculo de la FFT en Simulink:**
 
 ![image](https://user-images.githubusercontent.com/93226207/205172533-ff97295c-977c-4c27-88b2-d2930ec27372.png)
 
@@ -55,7 +55,7 @@ Primero se debe incluir una ventana de Kaiser del mismo tamaño que el número d
 
 Posteriormente se aplica la FFT de 32768 puntos a la señal enventanada.
 
-Cálculo de los decibeles:
+**Cálculo de los decibeles:**
 
 Continuando, se usa la siguiente fórmula.
 
@@ -72,6 +72,6 @@ hasta N. Se usan estas muestras para el cálculo de los dBA: la sumatoria de la 
  
 Para finalmente mostrar los decibeles en un display.
 
-Lectura y publicación en Thingspeak:
+**Lectura y publicación en Thingspeak:**
 
 Configuración del canal en Thingspeak y visualización de las mediciones del ESP32 y la RPI:
