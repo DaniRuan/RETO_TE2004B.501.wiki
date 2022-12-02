@@ -78,6 +78,8 @@ Para finalmente mostrar los decibeles y mandarlos a Thingspeak.
 
 ![imagen](https://user-images.githubusercontent.com/57539193/205361159-bfa725ed-c262-4ce2-940b-52c36d5e7e1e.png)
 
+![imagen](https://user-images.githubusercontent.com/57539193/205361392-b6e80dad-672c-4b4c-8349-4642ac7c939b.png)
+
 Todo este diagrama se insertó en un subsistema para que se active únicamente si el ESP32 manda una alerta por un valor alto de decibeles.
 
 ![imagen](https://user-images.githubusercontent.com/57539193/205352827-ef36a47f-fb8f-4a3b-a25a-6f7189cb5e38.png)
