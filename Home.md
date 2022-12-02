@@ -71,7 +71,11 @@ hasta N. Se usan estas muestras para el cálculo de los dBA: la sumatoria de la 
 
 ![image](https://user-images.githubusercontent.com/93226207/205176779-c1c43ee7-7f1f-410f-8eea-7102ddb15b8d.png)
  
-Para finalmente mostrar los decibeles en un display y mandarlos a Thingspeak.
+Para finalmente mostrar los decibeles y mandarlos a Thingspeak.
+
+Todo este diagrama se insertó en un subsistema para que se active únicamente si el ESP32 manda una alerta por un valor alto de decibeles.
+
+Para declarar esta condición se utilizó un if y un switch.
 
 
 **Lectura y publicación en Thingspeak:**
