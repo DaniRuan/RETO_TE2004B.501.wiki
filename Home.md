@@ -86,7 +86,4 @@ Todo este diagrama se insertó en un subsistema para que se active únicamente s
 
 Para declarar esta condición se utilizó un if y un switch.
 
-
-**Lectura y publicación en Thingspeak:**
-
-Configuración del canal en Thingspeak y visualización de las mediciones del ESP32 y la RPI:
+**Configuración del canal en Thingspeak y visualización de las mediciones del ESP32 y la RPI:**
