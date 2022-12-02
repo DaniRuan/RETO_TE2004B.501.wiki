@@ -78,6 +78,8 @@ Para finalmente mostrar los decibeles y mandarlos a Thingspeak.
 
 Todo este diagrama se insertó en un subsistema para que se active únicamente si el ESP32 manda una alerta por un valor alto de decibeles.
 
+![imagen](https://user-images.githubusercontent.com/57539193/205352827-ef36a47f-fb8f-4a3b-a25a-6f7189cb5e38.png)
+
 Para declarar esta condición se utilizó un if y un switch.
 
 
