@@ -31,7 +31,8 @@ Publicación en Thingspeak en el ESP32:
 
 **Configuración y adquisición de audio en Simulink:**
 
-![image](https://user-images.githubusercontent.com/93226207/205168169-55580fb7-eaa5-4422-a0e9-af17ddf7bc00.png)
+![image](https://user-images.githubusercontent.com/93226207/205191354-83b87abf-393a-492e-8852-317dfe7bef4c.png)
+
 Recopila del micrófono datos enteros de 16 bits y se convierten a "double" con el número más cercano.
 Se guarda en un canal de audio, con una frecuencia de muestra de 44100 y como se captura de medio segundo se usa 22050 por frame.
 
@@ -39,7 +40,7 @@ Se guarda en un canal de audio, con una frecuencia de muestra de 44100 y como se
 
 ![image](https://user-images.githubusercontent.com/93226207/205169657-b2bfa6bd-1bd0-4c41-8aaa-340d4cae1e93.png)
 
-Para el filtrado se usa A-,un filtro pasa bandas diseñado para simular el volumen percibido de los tonos de bajo nivel con la frecuencia y de esta manera preparar la señal de audio en dBA.
+Para el filtrado se usa A-weighting, un filtro pasa bandas diseñado para simular el volumen percibido de los tonos de bajo nivel con la frecuencia y de esta manera preparar la señal de audio en dBA.
 
 ![image](https://user-images.githubusercontent.com/93226207/205172015-1213e79b-9048-4674-8bc1-2788237ce4ef.png)
 
