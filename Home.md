@@ -2,13 +2,13 @@
 
 **Integrantes**
 
-José Ángel Ramírez Ramírez
+José Ángel Ramírez Ramírez | A01735529
 
-Fredy Yahir Canseco Santos
+Fredy Yahir Canseco Santos | A01735589
 
-Daniel Ruán Aguilar - A01731921
+Daniel Ruán Aguilar |  A01731921
 
-Antonio Silva Martínez
+Antonio Silva Martínez | 
 
 
 ##  Introducción
