@@ -18,6 +18,11 @@ Exponerse mucho tiempo a niveles de ruido altísimos, perjudican la calidad de v
 Por lo tanto el objetivo de este reto es diseñar un detector de ruido urbano empleando redes de sensores y técnicas multiagente y de esta manera darle seguimiento a la fuente de ruido, para esto se emplearan técnicas de cómputo en paralelo en la computadora que recibe la información de los sonidos, con el propósito de obtener predicciones de ruta en el menor tiempo posible.
 
 ## Programación de medidor de decibeles en ESP32
+
+## LOOP
+
+## LOOP
+
 **Adquisición de audio en el ESP32:**
 
 **Filtrado y preparación de las muestras de audio en el ESP32:**
