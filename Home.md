@@ -91,5 +91,13 @@ Según el estatus de los decibeles, muestra un mensaje.
 
 **Visualización de las mediciones del ESP32 y la RPI:**
 
+Canal que se creó para la publicación de la Raspberry Pi.
+
+![image](https://user-images.githubusercontent.com/93226207/205467823-5f8dcec6-65b2-44ce-bc44-25a03fd621d5.png)
+
+Si el nivel de los decibeles pasaba los 70 dB se enciende la luz roja.
+
+![image](https://user-images.githubusercontent.com/93226207/205467712-04c285a9-a136-4fe5-9852-e17ed9033cd7.png)
+
 ### Conclusión
 Este reto nos permitió a través de una red de dispositivos utilizar estratégicamente protocolos de comunicación del internet de las cosas (IoT) y detectar emisión de ruido fuera de la normal. Tanto la Raspberry como el ESP32 fueron capaces de discriminar los sonidos altos usando algoritmos a través de sistemas embebidos empleados al procesamiento de señales (DSP).
