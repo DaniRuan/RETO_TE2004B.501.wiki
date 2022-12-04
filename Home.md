@@ -6,7 +6,7 @@ José Ángel Ramírez Ramírez
 
 Fredy Yahir Canseco Santos
 
-Daniel Ruán Aguilar
+Daniel Ruán Aguilar - A01731921
 
 Antonio Silva Martínez
 
@@ -74,16 +74,22 @@ hasta N. Se usan estas muestras para el cálculo de los dBA: la sumatoria de la 
 
 ![image](https://user-images.githubusercontent.com/93226207/205176779-c1c43ee7-7f1f-410f-8eea-7102ddb15b8d.png)
  
-Para finalmente mostrar los decibeles y mandarlos a Thingspeak.
+Para finalmente mostrar los decibeles en el display y configurar el canal en Thingspeak para mandar los datos.
+
+![imagen](https://user-images.githubusercontent.com/57539193/205352827-ef36a47f-fb8f-4a3b-a25a-6f7189cb5e38.png)
 
 ![imagen](https://user-images.githubusercontent.com/57539193/205361159-bfa725ed-c262-4ce2-940b-52c36d5e7e1e.png)
 
 ![imagen](https://user-images.githubusercontent.com/57539193/205361392-b6e80dad-672c-4b4c-8349-4642ac7c939b.png)
 
-Todo este diagrama se insertó en un subsistema para que se active únicamente si el ESP32 manda una alerta por un valor alto de decibeles.
+Todo este diagrama se insertó en un sub-sistema para que se active únicamente si el ESP32 manda una alerta por un valor alto de decibeles.
+Para declarar la condición de ejecutarse sólo cuando haya un ruido mayor a 70 dB se utilizó un if y un switch.
 
-![imagen](https://user-images.githubusercontent.com/57539193/205352827-ef36a47f-fb8f-4a3b-a25a-6f7189cb5e38.png)
+![image](https://user-images.githubusercontent.com/93226207/205467461-91ca3596-2b98-487d-86b7-9d6b2a7a1b85.png)
 
-Para declarar esta condición se utilizó un if y un switch.
+Según el estatus de los decibeles, muestra un mensaje.
 
-**Configuración del canal en Thingspeak y visualización de las mediciones del ESP32 y la RPI:**
+**Visualización de las mediciones del ESP32 y la RPI:**
+
+### Conclusión
+Este reto nos permitió a través de una red de dispositivos utilizar estratégicamente protocolos de comunicación del internet de las cosas (IoT) y detectar emisión de ruido fuera de la normal. Tanto la Raspberry como el ESP32 fueron capaces de discriminar los sonidos altos usando algoritmos a través de sistemas embebidos empleados al procesamiento de señales (DSP).
