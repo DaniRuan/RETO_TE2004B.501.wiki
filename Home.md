@@ -364,20 +364,21 @@ Según el estatus de los decibeles, muestra un mensaje.
 ## _**ThingkSpeak**_
 
 ***
-
-### **Canal ESP32.**
+Se crearon 2 canales en ThingSpeak, uno para la publicación de decibeles de cada dispositivo (esp32 y rapsberry), cabe destacar que la raspberry leerá los valores del canal del esp32
 
 ![image](https://user-images.githubusercontent.com/93226207/205468033-6d9d9c9b-695d-4e98-9cdd-73811c92ffba.png)
 
-Para una mejor visualización de la medición de decibeles se incluye un widget de un tacómetro donde indica los decibeles, a partir de 70 dB está en rojo porque es arriba de la norma y si está arriba de la norma, hace que la Raspberry enciende su micrófono.
+### **Canal ESP32.**
+
+
+
+Para una mejor visualización de la medición de decibeles se incluye un widget de un tacómetro donde indica los decibeles, a partir de 70 dB está en rojo porque es arriba de la norma.
 
 ![image](https://user-images.githubusercontent.com/93226207/205468050-543adc65-58c0-42a1-a962-e29f7d783d39.png)
 
 ### **Canal Raspberry Pi.**
 
-![image](https://user-images.githubusercontent.com/93226207/205467823-5f8dcec6-65b2-44ce-bc44-25a03fd621d5.png)
-
-Si el nivel de los decibeles pasaba los 70 dB se enciende la luz roja.
+Cuando la raspbery leía valores mayores a 70 del canal del esp 32, abría su micrófono y leía por si misma los decibeles y publicaba el valor leido en este canal, si el valor que leía era mayor a 70 encendía el led rojo
 
 ![image](https://user-images.githubusercontent.com/93226207/205467712-04c285a9-a136-4fe5-9852-e17ed9033cd7.png)
 
