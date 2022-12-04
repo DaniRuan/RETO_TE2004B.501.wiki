@@ -27,7 +27,15 @@ Por lo tanto el objetivo de este reto es diseñar un detector de ruido urbano em
 
 **Cálculo de los decibeles A en el ESP32:**
 
-**Publicación en Thingspeak en el ESP32:**
+**Publicación en Thingspeak del ESP32:**
+
+Canal que se creó para el ESP32.
+
+![image](https://user-images.githubusercontent.com/93226207/205468033-6d9d9c9b-695d-4e98-9cdd-73811c92ffba.png)
+
+Para una mejor visualización de la medición de decibeles, se incluye un widget de un tacómetro donde indica los decibeles, a partir de 70 dB está en rojo porque es arriba de la norma y si está arriba de la norma, la Raspberry enciende su micrófono.
+
+![image](https://user-images.githubusercontent.com/93226207/205468050-543adc65-58c0-42a1-a962-e29f7d783d39.png)
 
 **Configuración y adquisición de audio en Simulink:**
 ![imagen](https://user-images.githubusercontent.com/57539193/205351078-f62aeda9-80b2-4d9f-ae10-c9f035fc9939.png)
@@ -89,7 +97,7 @@ Para declarar la condición de ejecutarse sólo cuando haya un ruido mayor a 70 
 
 Según el estatus de los decibeles, muestra un mensaje.
 
-**Visualización de las mediciones del ESP32 y la RPI:**
+**Visualización de las mediciones en Thingspeak de la RPI:**
 
 Canal que se creó para la publicación de la Raspberry Pi.
 
