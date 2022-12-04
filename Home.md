@@ -17,8 +17,7 @@ Exponerse mucho tiempo a niveles de ruido altísimos, perjudican la calidad de v
 ## Objetivo 
 Por lo tanto el objetivo de este reto es diseñar un detector de ruido urbano empleando redes de sensores y técnicas multiagente y de esta manera darle seguimiento a la fuente de ruido, para esto se emplearan técnicas de cómputo en paralelo en la computadora que recibe la información de los sonidos, con el propósito de obtener predicciones de ruta en el menor tiempo posible.
 
-## Desarrollo
-
+## Programación de medidor de decibeles en ESP32
 **Adquisición de audio en el ESP32:**
 
 **Filtrado y preparación de las muestras de audio en el ESP32:**
@@ -33,10 +32,11 @@ Canal que se creó para el ESP32.
 
 ![image](https://user-images.githubusercontent.com/93226207/205468033-6d9d9c9b-695d-4e98-9cdd-73811c92ffba.png)
 
-Para una mejor visualización de la medición de decibeles, se incluye un widget de un tacómetro donde indica los decibeles, a partir de 70 dB está en rojo porque es arriba de la norma y si está arriba de la norma, la Raspberry enciende su micrófono.
+Para una mejor visualización de la medición de decibeles se incluye un widget de un tacómetro donde indica los decibeles, a partir de 70 dB está en rojo porque es arriba de la norma y si está arriba de la norma, hace que la Raspberry enciende su micrófono.
 
 ![image](https://user-images.githubusercontent.com/93226207/205468050-543adc65-58c0-42a1-a962-e29f7d783d39.png)
 
+## Programación de medidor de decibeles en MATLAB - Simulink
 **Configuración y adquisición de audio en Simulink:**
 ![imagen](https://user-images.githubusercontent.com/57539193/205351078-f62aeda9-80b2-4d9f-ae10-c9f035fc9939.png)
 ![imagen](https://user-images.githubusercontent.com/57539193/205351277-8297917c-9f9b-4d14-a79d-80c32a191c1f.png)
