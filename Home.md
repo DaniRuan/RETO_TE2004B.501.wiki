@@ -195,15 +195,92 @@ inicializamos Thigspeak en nuestra placa
 ## _**Funcion Loop**_ 
 
 ### **Adquisición de audio en el ESP32:**
+```c 
+void loop()
+{
+  //Se leen las muestras del microfono
+  size_t bytes_read = 0;
+  i2s_read(I2S_NUM_0, raw_samples, sizeof(int8_t) * SAMPLE_BUFFER_SIZE, &bytes_read, portMAX_DELAY);
+  int samples_read = bytes_read / sizeof(int8_t);
+
+  //Se inicializa el filtro IIR
+  iirInit(&iir1, 7, coefB, 7, coefA);
+
+  //Se inicializa la FFT
+  fft_config_t *real_fft_plan = fft_init(SAMPLE_BUFFER_SIZE, FFT_REAL, FFT_FORWARD, fft_input, fft_output);
+```
 
 ### **Filtrado y preparación de las muestras de audio en el ESP32:**
+```c 
+for (int b = 0; b < 2048; b++)
+  {
+    //Se aplica el filtro a las muestras del microfono
+    muestras_actuales[b] =  iirFilt(&iir1, raw_samples[b] / 16777216);
+    if (b < 1024)
+    {
+      muestras_completas[b] = muestras_anteriores[b + 1024];
+    }
+    else {
+      muestras_completas[b] = raw_samples[b - 1024];
+    }
+    muestras_anteriores[b] = raw_samples[b];   // Se pasan las muestras actuales a muestras anteriores
+    real_fft_plan->input[b] = muestras_completas[b]; //Se llena el bufer de entrada de la FFT con todas la muestras
+  }
+```
 
 ### **Cálculo de la FFT en el ESP32:**
+```c 
+ fft_execute(real_fft_plan);
+```
 
 ### **Cálculo de los decibeles A en el ESP32:**
+```c
+float suma = 0;
+  for (int k = 1 ; k < real_fft_plan->size / 2 ; k++)
+  {
+    /*The real part of a magnitude at a frequency is followed by the corresponding imaginary part in the output*/
+    float mag = sqrt(pow(real_fft_plan->output[2 * k], 2) + pow(real_fft_plan->output[2 * k + 1], 2)) / 1;
+    suma = suma + pow(mag, 2);
+  }
+
+  //Se calculan los Decibeles
+
+  //suma = suma / 1;
+  float p = ((float)1 / (SAMPLE_BUFFER_SIZE / 2)) * suma;
+  float dba = 10 * log(p) + 55;
+  dba -= 370;
+  if (dba >= 40 && dba <= 50 || dba >= 60 && dba <= 80 || dba >= 90 && dba <= 110) 
+  {
+    if (dba > 30 && dba < 40)
+    {
+      dba = dba + 8;
+    }
+    Serial.println(dba, 3);
+  }
+
+  fft_destroy(real_fft_plan);
+  delay(500);
+```
 
 ### **Publicación en Thingspeak del ESP32:**
+```c
+ // Se escribe a ThingSpeak
+  if ((millis() - lastTime) > timerDelay && dba > 70)
+  {
+    float x = ThingSpeak.writeField(myChannelNumber, 2, dba, myWriteAPIKey);
 
+    if (x == 200)
+    {
+      Serial.println("Channel update successful.");
+    }
+    else
+    {
+      Serial.println("Problem updating channel. HTTP error code " + String(x));
+    }
+    lastTime = millis();
+  }
+}
+```
 
 ## _**Programación de medidor de decibeles en MATLAB - Simulink**_
 
