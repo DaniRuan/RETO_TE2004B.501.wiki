@@ -389,4 +389,4 @@ Cuando la raspbery leía valores mayores a 70 del canal del esp 32, abría su mi
 ***
 
 
-Este reto nos permitió a través de una red de dispositivos utilizar estratégicamente protocolos de comunicación del internet de las cosas (IoT) y detectar emisión de ruido fuera de la normal. Tanto la Raspberry como el ESP32 fueron capaces de discriminar los sonidos altos usando algoritmos a través de sistemas embebidos empleados al procesamiento de señales (DSP).
+Este reto nos permitió a través de una red de dispositivos utilizar estratégicamente protocolos de comunicación del internet de las cosas (IoT) y detectar emisión de ruido fuera de la normal. Tanto la Raspberry como el ESP32 fueron capaces de discriminar los sonidos altos usando algoritmos a través de sistemas embebidos empleados al procesamiento de señales (DSP). Fuimos capaces de aplicar los conocimientos vistos en el curso para integrar todo como un conjunto de la solución, lo cual se traduce en que las competencias requeridas fueron desarrolladas con éxito.
