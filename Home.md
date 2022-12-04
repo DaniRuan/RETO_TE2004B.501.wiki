@@ -273,7 +273,7 @@ float suma = 0;
 
 ### **Publicación en Thingspeak del ESP32:**
 
-Publicamos en ThingSpeak solo si las lecturas que tenemos en Decibeles son mayores a 70 dBA, lo cual nos indica que se está leyendo un valor fuera de la norma que puede afectar la salud de los humanos.
+Publicamos en ThingSpeak solo si las lecturas que tenemos en Decibeles son mayores a 70 dBA y han pasado 30 segundos, lo cual nos indica que se está leyendo un valor fuera de la norma que puede afectar la salud de los humanos.
 ```c
  // Se escribe a ThingSpeak
   if ((millis() - lastTime) > timerDelay && dba > 70)
