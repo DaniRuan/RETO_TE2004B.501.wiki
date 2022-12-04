@@ -140,6 +140,58 @@ unsigned long timerDelay = 30000;
 
 ## _**Función Setup**_
 
+Se inicializa el puerto serial
+```c
+Serial.begin(115200);
+```
+
+Se conecta a wifi
+```c
+WiFi.disconnect(true);
+  WiFi.mode(WIFI_STA);   //init wifi mode
+  Serial.printf("Connecting to WiFi: %s ", ssid);
+  //esp_wifi_sta_wpa2_ent_set_ca_cert((uint8_t *)incommon_ca, strlen(incommon_ca) + 1);
+  esp_wifi_sta_wpa2_ent_set_identity((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));
+  esp_wifi_sta_wpa2_ent_set_username((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));
+  esp_wifi_sta_wpa2_ent_set_password((uint8_t *)EAP_PASSWORD, strlen(EAP_PASSWORD));
+  //esp_wifi_sta_wpa2_ent_enable();
+  esp_wpa2_config_t configW = WPA2_CONFIG_INIT_DEFAULT();
+  esp_wifi_sta_wpa2_ent_enable(&configW);
+  // WPA2 enterprise magic ends here
+  WiFi.begin(ssid);
+
+  while (WiFi.status() != WL_CONNECTED)
+  {
+    Serial.print(".");
+    delay(300);
+  }
+  Serial.println();
+  Serial.print("Connected with IP: ");
+  Serial.println(WiFi.localIP());
+  Serial.println();
+```
+
+Se inicializa el micrófono
+```c
+i2s_driver_install(I2S_NUM_0, &i2s_config, 0, NULL);
+i2s_set_pin(I2S_NUM_0, &i2s_mic_pins);
+```
+
+Llenamos nuestro arreglo de muestras anteriores con ceros
+```c
+for (int a = 0; a < 1024; a++)
+  {
+    muestras_anteriores[a] = 0;
+  }
+
+```
+
+inicializamos Thigspeak en nuestra placa
+```c
+  ThingSpeak.begin(client);
+```
+
+
 ## _**Funcion Loop**_ 
 
 ### **Adquisición de audio en el ESP32:**
