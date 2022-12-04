@@ -195,6 +195,8 @@ inicializamos Thigspeak en nuestra placa
 ## _**Funcion Loop**_ 
 
 ### **Adquisición de audio en el ESP32:**
+
+En esta parte del código leemos las muestras que entrega el micrófono, se inicializa el filtro IIR y la FFT con los parámetros deseados. 
 ```c 
 void loop()
 {
@@ -211,6 +213,9 @@ void loop()
 ```
 
 ### **Filtrado y preparación de las muestras de audio en el ESP32:**
+
+Posteriormente en el siguiente ciclo for aplicamos el filtro IIR a las muestras de audio y tal como sucedió en el archivo original de MATLAB, juntamos las muestras de la mitad las lecturas actuales y anteriores, estas mismas muestras se guardan en un segundo arreglo que posteriormente utilizaremos para aplicar la FFT.
+
 ```c 
 for (int b = 0; b < 2048; b++)
   {
@@ -229,11 +234,15 @@ for (int b = 0; b < 2048; b++)
 ```
 
 ### **Cálculo de la FFT en el ESP32:**
+
+Esta línea de código ejecuta la FFT al arreglo de muestras actuales y anteriores que anteriormente explicamos.
 ```c 
  fft_execute(real_fft_plan);
 ```
 
 ### **Cálculo de los decibeles A en el ESP32:**
+
+Mediante un ciclo for recorremos el arreglo resultante donde anteriormente aplicamos la FFT, esto con la finalidad de solamente obtener la magnitud dentro de cada subíndice del arreglo, puesto que tenemos un número complejo. Posteriormente fuera del ciclo se sigue la fórmula para calcular los decibeles A. Por último se imprimen los valores de dBA en el puerto serial.
 ```c
 float suma = 0;
   for (int k = 1 ; k < real_fft_plan->size / 2 ; k++)
@@ -263,6 +272,8 @@ float suma = 0;
 ```
 
 ### **Publicación en Thingspeak del ESP32:**
+
+Publicamos en ThingSpeak solo si las lecturas que tenemos en Decibeles son mayores a 70 dBA, lo cual nos indica que se está leyendo un valor fuera de la norma que puede afectar la salud de los humanos.
 ```c
  // Se escribe a ThingSpeak
   if ((millis() - lastTime) > timerDelay && dba > 70)
