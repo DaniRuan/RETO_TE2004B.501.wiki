@@ -25,6 +25,117 @@ Por lo tanto el objetivo de este reto es diseñar un detector de ruido urbano em
 ## _**Programación de medidor de decibeles en ESP32 - Arduino IDE**_
 
 ***
+Como primer paso definimos las librerias (wifi, Thingspeak, microfono), ademas de agregar los headers a usar (filtro IIR, FFT)
+
+```c
+//Wifi
+#include <esp_wpa2.h>
+#include <WiFi.h>
+//Thingspeak
+#include "ThingSpeak.h"
+//Microfono
+#include <driver/i2s.h>
+//Filtro IIR
+#include "simpleDSP.h"
+//FFT header
+#include "FFT.h"
+
+```
+
+Se declaran las credenciales del wifi y se inicializa el cliente wifi, 
+```c
+const char* ssid = "Tec";
+#define EAP_IDENTITY "Correo"
+#define EAP_PASSWORD "Contraseña"
+
+WiFiClient  client;
+```
+
+Se declaran las credenciales de ThingSpeak
+```c
+unsigned long channelID = 1950129;
+unsigned long myChannelNumber = 2;
+const char * myWriteAPIKey = "K6URTH7F4A6WP3A5";
+const char * myReadAPIKey = "41NCFI06BYF32RTQ";
+```
+
+Se configura el micrófono y se crean los arreglos para las muestras
+
+
+```c
+// don't mess around with this
+i2s_config_t i2s_config = {
+  .mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_RX),
+  .sample_rate = SAMPLE_RATE,
+  .bits_per_sample = I2S_BITS_PER_SAMPLE_32BIT,
+  .channel_format = I2S_CHANNEL_FMT_ONLY_LEFT,
+  .communication_format = I2S_COMM_FORMAT_I2S,
+  .intr_alloc_flags = ESP_INTR_FLAG_LEVEL1,
+  .dma_buf_count = 4,
+  .dma_buf_len = 1024,
+  .use_apll = false,
+  .tx_desc_auto_clear = false,
+  .fixed_mclk = 0
+};
+
+// and don't mess around with this
+i2s_pin_config_t i2s_mic_pins = {
+  .bck_io_num = I2S_MIC_SERIAL_CLOCK,
+  .ws_io_num = I2S_MIC_LEFT_RIGHT_CLOCK,
+  .data_out_num = I2S_PIN_NO_CHANGE,
+  .data_in_num = I2S_MIC_SERIAL_DATA
+};
+
+int32_t raw_samples[SAMPLE_BUFFER_SIZE];            
+float muestras_anteriores[SAMPLE_BUFFER_SIZE];
+float muestras_actuales[SAMPLE_BUFFER_SIZE];
+float muestras_completas[SAMPLE_BUFFER_SIZE];
+
+```
+
+Se declaran los coefientes A y B obtenidos mediante las función adsgn() pasándole como parámetro la frecuencia de muestreo (8000Hz)
+```c
+float coefB[7] =
+{
+  0.6306,
+  -1.2612,
+  -0.6306,
+  2.5225,
+  -0.6306,
+  -1.2612,
+  0.6306
+};
+
+
+float coefA[7] =
+{
+  1,
+  -2.1285,
+  0.2949,
+  1.8242,
+  -0.8057,
+  -0.3947,
+  0.2099
+};
+
+```
+Se crea, un objeto tipo IIR, que es nuestro 
+```c
+IIR iir1;
+```
+
+Se declaran los buffers para la fft
+```c
+float fft_input[SAMPLE_BUFFER_SIZE];
+float fft_output[SAMPLE_BUFFER_SIZE];
+```
+declaración de variables de tiempo que nos permiten que los datos se envíen cada 30 segundos a ThingSpeak
+```c
+unsigned long lastTime = 0;
+unsigned long timerDelay = 30000;
+```
+
+
 
 
 ## _**Función Setup**_
