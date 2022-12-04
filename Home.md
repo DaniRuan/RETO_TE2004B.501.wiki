@@ -1,4 +1,4 @@
-# _** Situación problema: Detección de emisores de alto nivel de ruido urbano.**_
+# _**Situación problema: Detección de emisores de alto nivel de ruido urbano.**_
 
 **Integrantes**
 
